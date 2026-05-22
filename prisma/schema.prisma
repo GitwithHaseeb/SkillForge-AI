@@ -1,0 +1,30 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model LearningPath {
+  id        String   @id @default(cuid())
+  userId    String
+  title     String
+  level     String
+  skills    String
+  steps     String
+  progress  Int      @default(0)
+  xp        Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model UserProgress {
+  id         String   @id @default(cuid())
+  userId     String   @unique
+  totalXP    Int      @default(0)
+  pathsCount Int      @default(0)
+  badges     String
+  updatedAt  DateTime @updatedAt
+}
